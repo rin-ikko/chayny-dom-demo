@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow" data-publish>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Чайный дом · тихий зал и чайные церемонии</title>
+<meta name="description" content="Чайный дом в {{город}}: тихий зал, сорта с плантаций Китая и Тайваня, церемония с мастером. Стол держим к вашему часу, музыки нет.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="Чайный дом">
+<meta property="og:title" content="Чайный дом в {{город}} – тихое место для разговора">
+<meta property="og:description" content="Тихий зал, сорта с плантаций Китая и Тайваня, церемония с мастером. Стол держим к вашему часу, музыки нет.">
+<meta property="og:url" content="{{адрес сайта}}">
+<meta property="og:image" content="{{адрес сайта}}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/istok.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230e1a12%27/%3E%3Cpath d=%27M16 26c0-8 3-13 10-16-1 8-4 13-10 16z%27 fill=%27%23d9a441%27/%3E%3Cpath d=%27M16 26c0-6-2-10-7-12 1 6 3 10 7 12z%27 fill=%27%23d9a441%27 opacity=%27.6%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vibe.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Чайный дом","description":"Тихий зал, сорта с плантаций Китая и Тайваня, церемония с мастером. Стол держим к вашему часу, музыки нет.","url":"{{адрес сайта}}","image":"{{адрес сайта}}/assets/og.jpg","telephone":"{{телефон}}","openingHours":"{{часы}}","address":{"@type":"PostalAddress","streetAddress":"{{адрес}}","addressLocality":"{{город}}","addressCountry":"RU"},"priceRange":"от {{цена}} ₽"}
+</script>
+<style>
+  /* ---- тема: палитра А «Тёмный лес + кость + янтарь» (выбор ученицы для сдачи) ---- */
+  .v-page {
+    --v-canvas: #0e1a12; --v-surface: #182520;
+    --v-ink: #f2ead9; --v-ink-soft: #a9ab9c;          /* 7:1 на холсте */
+    --v-accent: #d9a441; --v-accent-ink: #221604;     /* 6:1 на холсте, 8:1 текст на кнопке */
+    --v-font-display: "Prata", "Georgia", serif;
+    --v-font-text: "Onest", "Segoe UI", system-ui, sans-serif;
+    --v-shadow-color: 0 4 2;
+    --v-radius: 12px;
+    --v-section: clamp(3.5rem, 8vw, 7rem);
+    --v-display-weight: 400;
+    --v-track-tight: -0.01em;
+    --v-track-normal: 0;
+  }
+  html, body { background: #0e1a12; }
+  .v-page .v-display { font-weight: 400; }
+  .v-page .v-display--xl { line-height: 1.04; }
+  .v-page .v-lede { font-weight: 400; line-height: 1.5; }
+  .v-page .v-label { font-weight: 500; }
+  .v-page .v-btn { font-size: var(--v-t-base); font-weight: 600; }
+  .v-page [id] { scroll-margin-top: 5rem; }
+
+  /* ---- шапка: прозрачная на первом экране, плотная после ------------------- */
+  .bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between;
+    padding: var(--v-3) var(--v-gutter); gap: var(--v-4);
+    background: linear-gradient(to bottom, rgb(14 26 18 / .85), rgb(14 26 18 / 0));
+    transition: background-color .3s var(--v-ease-out), box-shadow .3s var(--v-ease-out); }
+  .bar.is-scrolled { background: rgb(14 26 18 / .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--v-hair); }
+  .bar__mark { font-family: var(--v-font-display); font-size: var(--v-t-lg); letter-spacing: .02em; text-decoration: none;
+    display: inline-flex; align-items: center; gap: .45em; min-height: 44px; white-space: nowrap; }
+  .bar__mark i { width: .62em; height: .92em; border-radius: 100% 0 100% 0; background: var(--v-accent); display: inline-block; transform: rotate(-24deg); }
+  .bar__right { display: flex; align-items: center; gap: var(--v-4); }
+  .bar__tel { text-decoration: none; font-weight: 500; font-size: var(--v-t-sm); color: var(--v-ink); display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--v-2); }
+  @media (max-width: 700px) {
+    .bar__tel { display: none; }
+    .bar .v-btn { padding: 0 1em; min-height: 44px; font-size: .9rem; }
+    .bar__right { gap: var(--v-2); }
+    .bar__mark { font-size: 1.15rem; }
+  }
+  @media (max-width: 860px) { .bar.is-scrolled { background: rgb(14 26 18 / .94); } }
+
+  /* ---- hero: плантация на весь экран (вариант Б ученика) --------------------- */
+  /* img внутри .v-layer позиционируется своим CSS, как в эталонном каркасе */
+  .hero__back img { position: absolute; max-width: none; width: 112%; height: 112%; left: -6%; top: -6%; object-fit: cover; object-position: 62% 50%; }
+  .hero__scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: radial-gradient(120% 95% at 0% 100%, rgb(14 26 18 / .92) 0%, rgb(14 26 18 / .55) 38%, transparent 70%); }
+  .hero__floor { position: absolute; inset: auto 0 0 0; height: 26%; z-index: 2; pointer-events: none;
+    background: linear-gradient(to top, var(--v-canvas) 0%, rgb(14 26 18 / .5) 45%, transparent 100%); }
+  .hero__copy { bottom: clamp(5rem, 14vh, 9rem); max-width: min(46rem, 86vw); }
+  .hero__label { display: block; margin-bottom: var(--v-4); color: var(--v-accent); }
+  .hero__copy .v-display { font-size: clamp(2.2rem, 1rem + 2.6vw, 3.5rem); max-width: 19ch; }
+  .hero__copy .v-lede { margin-top: var(--v-5); color: var(--v-ink); max-width: 38ch; }
+  .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--v-4) var(--v-6); margin-top: var(--v-6); }
+  .hero__tel { text-decoration: none; color: var(--v-ink); font-size: var(--v-t-sm); display: inline-flex; align-items: center; min-height: 44px; gap: .35em; }
+  .hero__tel b { font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  @media (max-height: 760px) and (min-width: 861px) { .hero__copy .v-display { font-size: var(--v-t-2xl); } .hero__copy { bottom: clamp(3.5rem, 10vh, 6rem); } }
+  @media (max-width: 860px) {
+    .hero__back img { object-position: 50% 62%; }
+    .hero__scrim { background: linear-gradient(to bottom, rgb(14 26 18 / .94) 0%, rgb(14 26 18 / .78) 44%, transparent 66%); }
+    .hero__floor { height: 14%; }
+    .hero__copy { top: clamp(5.5rem, 11vh, 7rem); bottom: auto; max-width: none; }
+    .hero__copy .v-display { font-size: var(--v-t-2xl); max-width: none; }
+    .hero__copy .v-lede { font-size: var(--v-t-base); margin-top: var(--v-4); }
+    .hero__label { margin-bottom: var(--v-3); }
+    .hero__cta { margin-top: var(--v-5); gap: var(--v-2) var(--v-5); }
+  }
+
+  /* ---- вечер тонет в спешке: строки и поворот ------------------------------- */
+  .poka__head { max-width: 58rem; margin-bottom: var(--v-7); }
+  .poka__head .v-body { margin-top: var(--v-4); }
+  .poka__rows li { display: grid; grid-template-columns: minmax(14rem, .8fr) 1.6fr; gap: var(--v-2) var(--v-8); padding: var(--v-5) 0; border-top: 1px solid var(--v-hair); align-items: start; }
+  .poka__rows li:last-child { border-bottom: 1px solid var(--v-hair); }
+  .poka__rows h3 { font-family: var(--v-font-display); font-weight: 400; font-size: var(--v-t-xl); line-height: 1.12; letter-spacing: 0; text-wrap: balance; }
+  .poka__rows p { color: var(--v-ink-soft); max-width: 58ch; text-wrap: pretty; }
+  .turn { margin-top: var(--v-7); display: grid; grid-template-columns: minmax(14rem, .8fr) 1.6fr; gap: var(--v-2) var(--v-8); align-items: start;
+    padding: var(--v-6); border-radius: var(--v-radius); background: var(--v-surface); box-shadow: var(--v-e1), var(--v-edge); }
+  .turn .v-label { color: var(--v-accent); padding-top: .4em; }
+  .turn__text { font-family: var(--v-font-display); font-size: var(--v-t-xl); line-height: 1.25; letter-spacing: 0; text-wrap: pretty; max-width: 32ch; }
+  @media (max-width: 860px) {
+    .poka__rows li, .turn { grid-template-columns: 1fr; gap: var(--v-2); }
+    .poka__rows h3 { font-size: var(--v-t-lg); }
+    .turn { padding: var(--v-5); }
+    .turn__text { font-size: var(--v-t-lg); }
+  }
+
+  /* ---- церемония + фирменный ход: чашка наполняется от --v-p ----------------- */
+  .cer { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; column-gap: var(--v-8); height: 100%;
+    padding: clamp(4.5rem, 12vh, 7rem) var(--v-gutter) clamp(2.5rem, 8vh, 5rem); }
+  .cer__head { grid-column: 1; max-width: 34rem; }
+  .cer__head .v-label { display: block; margin-bottom: var(--v-3); color: var(--v-accent); }
+  .cer__rep { grid-column: 1; grid-row: 2; position: relative; align-self: center; min-height: 12rem; }
+  .cer__rep > div { position: absolute; left: 0; top: 0; max-width: 32rem; }
+  .cer__step { display: inline-flex; align-items: center; gap: .55em; font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; color: var(--v-ink-soft); font-weight: 500; margin-bottom: var(--v-3); }
+  .cer__step i { width: .6em; height: .6em; border-radius: 50%; background: var(--v-accent); }
+  .cer__rep h3 { font-family: var(--v-font-display); font-weight: 400; font-size: var(--v-t-2xl); line-height: 1.08; letter-spacing: 0; text-wrap: balance; margin-bottom: var(--v-3); }
+  .cer__rep p { color: var(--v-ink-soft); max-width: 44ch; text-wrap: pretty; }
+  .cer__rep p b { color: var(--v-ink); font-weight: 500; }
+  .cer__after { grid-column: 1; grid-row: 3; display: flex; align-items: center; gap: var(--v-5); flex-wrap: wrap; }
+  .cer__hint { font-size: var(--v-t-sm); color: var(--v-ink-soft); max-width: 34ch; }
+  /* чашка: чай поднимается и темнеет от бледно-золотого к глубокому янтарю, пока листаешь шаги церемонии */
+  .cup { --k: clamp(0, calc((var(--v-p, 0) - .12) / .55), 1);
+    grid-column: 2; grid-row: 1 / -1; position: relative; align-self: center; justify-self: center; width: min(100%, 44vh); aspect-ratio: 1 / 1; }
+  .cup__bowl { position: absolute; inset: 4%; border-radius: 50%;
+    background: var(--v-surface); box-shadow: inset 0 0 0 2px var(--v-hair-strong), var(--v-e2); overflow: hidden; }
+  .cup__tea { position: absolute; inset: 9%; border-radius: 50%;
+    background: color-mix(in oklab, #e8c98a, #5f2c0e calc(var(--k) * 100%));
+    box-shadow: inset 0 0 22px rgb(0 4 2 / .4), inset 0 1px 0 rgb(242 234 217 / .18);
+    transform: scale(calc(.28 + .72 * var(--k))); opacity: calc(.55 + .45 * var(--k)); will-change: transform; }
+  .cup__shine { position: absolute; left: 20%; top: 16%; width: 30%; height: 16%; border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(242 234 217 / .35), transparent); filter: blur(6px); transform: rotate(-18deg) scale(calc(.28 + .72 * var(--k))); opacity: var(--k); }
+  .cup__steam i { position: absolute; bottom: 64%; width: 1.15rem; border-radius: 999px; filter: blur(5px);
+    background: linear-gradient(to top, rgb(242 234 217 / .55), transparent);
+    opacity: calc(var(--k) * .9); transform: translateX(-50%) translateY(calc((1 - var(--k)) * 26%)); will-change: transform, opacity; }
+  .cup__steam i:first-child { left: 44%; height: 24%; }
+  .cup__steam i:last-child { left: 58%; height: 30%; }
+  .cup__legend { position: absolute; left: 0; right: 0; bottom: -1.6rem; text-align: center; font-size: var(--v-t-xs); color: var(--v-ink-soft); letter-spacing: var(--v-track-wide); text-transform: uppercase; }
+  @media (max-width: 1100px) { .cer { column-gap: var(--v-6); } .cer__rep h3 { font-size: var(--v-t-xl); } }
+  @media (max-width: 860px) {
+    .cer { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; row-gap: var(--v-3); padding: clamp(4.5rem, 11vh, 6rem) var(--v-gutter) clamp(1.5rem, 5vh, 3rem); }
+    .cer__head { max-width: none; }
+    .cer__head .v-label { display: none; }
+    .cer__head .v-display { font-size: var(--v-t-xl); }
+    .cup { grid-column: 1; grid-row: 2; width: min(100%, 36vh); align-self: start; }
+    .cup__legend { display: none; }
+    .cer__rep { grid-row: 3; align-self: start; min-height: 9rem; }
+    .cer__rep h3 { font-size: var(--v-t-lg); margin-bottom: var(--v-2); }
+    .cer__rep p { font-size: var(--v-t-sm); }
+    .cer__after { grid-row: 4; }
+    .cer__hint { display: none; }
+  }
+  @media (max-width: 600px) and (max-height: 760px) { .cup { width: min(100%, 30vh); } .cer__after { display: none; } }
+
+  /* ---- пять дорог чая: фото со шторкой и факты ------------------------------ */
+  .karta { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--v-9); align-items: center; }
+  .karta__fig { position: relative; border-radius: var(--v-radius); overflow: hidden; aspect-ratio: 3 / 2; box-shadow: var(--v-e2), var(--v-edge); }
+  .karta__fig img { width: 100%; height: 100%; object-fit: cover; }
+  .karta__fig figcaption { position: absolute; left: var(--v-5); right: var(--v-5); bottom: var(--v-5); z-index: 1; font-size: var(--v-t-sm); color: var(--v-ink); max-width: 32ch; }
+  .karta__fig::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgb(14 26 18 / .85), rgb(14 26 18 / .3) 55%, transparent); pointer-events: none; }
+  .karta__facts li { padding: var(--v-4) 0; border-top: 1px solid var(--v-hair); display: grid; grid-template-columns: minmax(8rem, .6fr) 1.4fr; gap: var(--v-1) var(--v-4); align-items: start; }
+  .karta__facts li:last-child { border-bottom: 1px solid var(--v-hair); }
+  .karta__facts strong { font-family: var(--v-font-display); font-weight: 400; font-size: var(--v-t-lg); letter-spacing: 0; line-height: 1.15; }
+  .karta__facts span { color: var(--v-ink-soft); font-size: var(--v-t-sm); max-width: 50ch; }
+  .karta .v-stack .v-display { margin-bottom: var(--v-2); }
+  .karta__hint { font-size: var(--v-t-sm); color: var(--v-ink-soft); max-width: 50ch; }
+  .karta__hint b { color: var(--v-ink); font-weight: 500; }
+  @media (max-width: 860px) {
+    .karta { grid-template-columns: 1fr; gap: var(--v-6); }
+    .karta__fig { aspect-ratio: 4 / 3; }
+    .karta__fig figcaption { display: none; } /* на телефоне подпись ложится на светлые лотки – прячем, как подписи веера в каркасе */
+    .karta__facts li { grid-template-columns: 1fr; gap: var(--v-1); }
+  }
+
+  /* ---- исток: наливание из глиняного чайника на весь экран (фото ученицы, 13.12) -- */
+  .istok__img img { width: 112%; height: 112%; left: -6%; top: -6%; object-fit: cover; object-position: 62% 50%; }
+  .istok__scrim { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: radial-gradient(115% 90% at 0% 0%, rgb(14 26 18 / .94) 0%, rgb(14 26 18 / .6) 40%, transparent 72%); }
+  .istok { position: absolute; inset: 0; z-index: 3; display: grid; align-items: center; padding: clamp(4.5rem, 12vh, 7rem) var(--v-gutter) clamp(2.5rem, 8vh, 5rem); }
+  .istok__copy { max-width: 38rem; }
+  .istok__copy .v-label { display: block; margin-bottom: var(--v-3); color: var(--v-accent); }
+  .istok__copy .v-display--lg { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.6rem); margin-bottom: var(--v-5); }
+  .istok__motto { font-family: var(--v-font-display); font-weight: 400; font-size: var(--v-t-xl); line-height: 1.2; letter-spacing: 0; color: var(--v-accent); margin-bottom: var(--v-4); text-wrap: balance; }
+  .istok__note { color: var(--v-ink-soft); max-width: 44ch; text-wrap: pretty; }
+  @media (max-width: 860px) {
+    .istok__img img { object-position: 72% 50%; }
+    .istok__scrim { background: linear-gradient(to bottom, rgb(14 26 18 / .96) 0%, rgb(14 26 18 / .86) 46%, rgb(14 26 18 / .3) 78%, transparent 100%); }
+    .istok { align-items: start; padding: clamp(4.5rem, 11vh, 6rem) var(--v-gutter) clamp(1.5rem, 5vh, 3rem); }
+    .istok__copy { max-width: none; }
+    .istok__copy .v-label { display: none; }
+    .istok__copy .v-display--lg { font-size: var(--v-t-xl); margin-bottom: var(--v-4); }
+    .istok__motto { font-size: var(--v-t-lg); margin-bottom: var(--v-3); }
+    .istok__note { font-size: var(--v-t-sm); }
+  }
+
+  /* ---- сколько стоит: три формата строками, условия рядом --------------------- */
+  .price { display: grid; grid-template-columns: .8fr 1.4fr; gap: var(--v-9); align-items: start; }
+  .price__head .v-body { color: var(--v-ink-soft); margin-top: var(--v-4); }
+  .price__rows li { display: grid; grid-template-columns: 1fr auto; gap: var(--v-2) var(--v-6); padding: var(--v-5) 0; border-top: 1px solid var(--v-hair); align-items: start; }
+  .price__rows li:last-child { border-bottom: 1px solid var(--v-hair); }
+  .price__rows h3 { font-family: var(--v-font-display); font-weight: 400; font-size: var(--v-t-xl); line-height: 1.12; letter-spacing: 0; }
+  .price__rows p { color: var(--v-ink-soft); font-size: var(--v-t-sm); max-width: 44ch; }
+  .price__rows .sum { grid-column: 2; grid-row: 1 / span 2; font-family: var(--v-font-display); font-size: var(--v-t-xl); line-height: 1.1; color: var(--v-accent); text-align: right; white-space: nowrap; }
+  .price__rows .sum small { display: block; font-family: var(--v-font-text); font-weight: 500; font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; color: var(--v-ink-soft); margin-top: .35em; }
+  .price__terms { margin-top: var(--v-6); display: grid; gap: var(--v-3); }
+  .price__terms li { display: grid; grid-template-columns: 11rem 1fr; gap: var(--v-4); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .price__terms b { color: var(--v-ink); font-weight: 500; }
+  .price > * { min-width: 0; }
+  @media (max-width: 1000px) {
+    .price { grid-template-columns: 1fr; gap: var(--v-6); }
+    .price__rows li { grid-template-columns: 1fr; }
+    .price__rows .sum { grid-column: 1; grid-row: auto; text-align: left; white-space: normal; margin-top: var(--v-2); }
+    .price__terms li { grid-template-columns: 1fr; gap: var(--v-1); }
+  }
+
+  /* ---- отзывы с Яндекс.Карт: слоты под настоящие ------------------------------- */
+  .reviews__head { display: flex; flex-wrap: wrap; gap: var(--v-6); align-items: end; justify-content: space-between; margin-bottom: var(--v-7); }
+  .reviews__rating { display: flex; align-items: center; gap: var(--v-3); font-size: var(--v-t-sm); flex-wrap: wrap; }
+  .reviews__rating a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--v-2); }
+  .reviews__num { font-family: var(--v-font-display); font-size: var(--v-t-2xl); line-height: 1; color: var(--v-accent); }
+  .reviews__stars { --size: 1.1rem; display: inline-block; width: calc(var(--size) * 5); height: var(--size);
+    background: linear-gradient(90deg, var(--v-accent) calc(var(--r, 0) / 5 * 100%), var(--v-hair-strong) 0);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z'/%3E%3C/svg%3E") 0 0 / var(--size) var(--size) repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6L10 15l-5.4 3 1.2-6L1.3 7.8l6.1-.7z'/%3E%3C/svg%3E") 0 0 / var(--size) var(--size) repeat-x; }
+  .reviews__stars--sm { --size: .8rem; vertical-align: middle; }
+  .reviews__list { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--v-6); align-items: start; }
+  .reviews__item { padding-top: var(--v-5); border-top: 1px solid var(--v-hair); }
+  .reviews__item--big .reviews__text { font-family: var(--v-font-display); font-size: var(--v-t-xl); line-height: 1.3; }
+  .reviews__text { text-wrap: pretty; }
+  .reviews__meta { margin-top: var(--v-4); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  .reviews__meta b { color: var(--v-ink); font-weight: 500; }
+  .reviews__fact { margin-top: var(--v-7); padding-top: var(--v-5); border-top: 1px solid var(--v-hair); font-size: var(--v-t-sm); color: var(--v-ink-soft); }
+  @media (max-width: 860px) { .reviews__list { grid-template-columns: 1fr; } }
+
+  /* ---- финал: один вечер, один стол ------------------------------------------ */
+  .close { min-height: 86svh; display: grid; grid-template-rows: 1fr auto; padding: clamp(6rem, 14vh, 9rem) var(--v-gutter) 2.5rem;
+    background: radial-gradient(60rem 40rem at calc(var(--v-mx, .5) * 100%) calc(var(--v-my, .5) * 100%), rgb(217 164 65 / .10), transparent 60%); }
+  .close__inner { align-self: center; display: grid; grid-template-columns: 1.25fr .75fr; gap: var(--v-9); align-items: start; padding-bottom: var(--v-9); }
+  .close__inner .v-display { margin-bottom: var(--v-5); }
+  .close__inner .v-lede { max-width: 40ch; }
+  .close__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--v-4) var(--v-6); margin-top: var(--v-6); }
+  .close__tel { font-family: var(--v-font-display); font-size: var(--v-t-xl); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; color: var(--v-ink); letter-spacing: .01em; }
+  .close__hint { margin-top: var(--v-4); font-size: var(--v-t-sm); color: var(--v-ink-soft); max-width: 44ch; }
+  .close__meta { display: grid; gap: var(--v-3); color: var(--v-ink-soft); padding-top: var(--v-2); }
+  .close__meta b { color: var(--v-ink); font-weight: 500; display: block; font-size: var(--v-t-xs); letter-spacing: var(--v-track-wide); text-transform: uppercase; margin-bottom: .2em; }
+  .foot { display: flex; justify-content: space-between; gap: var(--v-4); padding: var(--v-6) 0 0; border-top: 1px solid var(--v-hair); font-size: var(--v-t-xs); color: var(--v-ink-soft); flex-wrap: wrap; }
+  @media (max-width: 860px) {
+    .close { min-height: 0; padding: clamp(5rem, 12vh, 7rem) var(--v-gutter) calc(2.5rem + env(safe-area-inset-bottom)); }
+    .close__inner { grid-template-columns: 1fr; gap: var(--v-7); padding-bottom: var(--v-8); }
+    .close__tel { font-size: var(--v-t-lg); }
+    .foot__more { display: none; }
+  }
+  /* телефон: текст не мельче 15 px (--v-t-sm на 390 px = 14 px); блок в конце, чтобы не перебивался правилами компонентов */
+  @media (max-width: 860px) {
+    .hero__tel, .poka__rows p, .cer__rep p, .cer__hint, .karta__facts span, .karta__hint, .karta__fig figcaption, .istok__note,
+    .price__rows p, .price__terms li, .reviews__meta, .reviews__rating, .reviews__fact, .close__hint, .close__meta, .foot { font-size: .95rem; }
+    .bar .v-btn { font-size: .95rem; }
+    .v-label, .cer__step, .close__meta b, .price__rows .sum small { font-size: .95rem; }
+  }
+</style>
+</head>
+<body>
+<div class="v-page">
+  <span data-v-progress></span>
+  <div class="v-grain" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="bar__mark" href="#top"><i aria-hidden="true"></i>Чайный дом</a>
+    <nav class="bar__right" aria-label="Быстрые ссылки">
+      <a class="bar__tel" href="tel:{{телефон}}">{{телефон}}</a>
+      <a class="v-btn" href="{{ссылка-записи}}" rel="noopener">Забронировать стол</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 1 · УЗНАВАНИЕ: плантация на весь экран (выбор ученика, вариант Б) -->
+    <section id="top" data-v-act="pin" data-v-span="2.2" data-v-drift="#0e1a12" aria-label="Чайный дом, тихое место для разговора">
+      <div data-v-stage>
+        <div class="v-layer hero__back" data-v-parallax="-0.55">
+          <img src="assets/istok.webp" alt="" width="1200" height="1593" fetchpriority="high">
+        </div>
+        <div class="hero__scrim" aria-hidden="true"></div>
+        <div class="hero__floor" aria-hidden="true"></div>
+
+        <div class="v-copy v-copy--lead hero__copy" data-v-cue="0 0.86 0 0.12">
+          <span class="v-label hero__label">Чайный дом · тихий зал · церемонии</span>
+          <h1 class="v-display v-display--xl" data-v-kinetic="lines">Чайный дом в {{город}} – тихое место для разговора</h1>
+          <p class="v-lede">Тихий зал, сорта с плантаций Китая и Тайваня, церемония с мастером. Стол держим к вашему часу, музыки нет.</p>
+          <div class="hero__cta">
+            <a class="v-btn" href="{{ссылка-записи}}" rel="noopener">Забронировать стол</a>
+            <a class="hero__tel" href="tel:{{телефон}}">или позвоните <b>{{телефон}}</b></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · ЦЕНА БЕЗДЕЙСТВИЯ и ПОВОРОТ: вечер тонет в спешке -->
+    <section class="v-section v-section--tight" data-v-act="flow" data-v-drift="#0b1610" id="poka" aria-label="Куда пропадает вечер">
+      <div class="v-wrap">
+        <div class="poka__head" data-v-in data-v-stagger="70">
+          <h2 class="v-display v-display--lg">Вечер тонет в спешке</h2>
+          <p class="v-body v-soft">Свободный вечер бывает раз в неделю, а то и реже. Три вещи, из-за которых он проходит – и не оставляет ничего.</p>
+        </div>
+        <ul class="poka__rows" data-v-in data-v-stagger="90">
+          <li><h3>Вечер уходит в экран</h3><p>Дом, диван, лента новостей до ночи. Время прошло, а отдыха нет: голова гудит, разговора не было, вспоминать нечего.</p></li>
+          <li><h3>В кафе шум и «чай из пакетика»</h3><p>Музыка громче разговора, столик у прохода, а в меню чай из пакетика за цену сорта. Хотелось тишины – получилась очередь.</p></li>
+          <li><h3>Разговор не складывается</h3><p>Договорились «где-нибудь посидеть», а в итоге спешка и телефоны на столе. Люди рядом, а беседы не случилось.</p></li>
+        </ul>
+        <div class="turn" data-v-in data-v-in-self>
+          <span class="v-label">Поэтому</span>
+          <p class="turn__text">У нас тихий зал без спешки, чай с плантаций, а не из пакетика, и столик, который ждёт вас к названному часу.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · ПОВОРОТ: церемония (фирменный ход: чашка наполняется) -->
+    <section data-v-act="pin" data-v-span="2.4" data-v-drift="#122016" id="ceremoniya" aria-label="Как проходит церемония">
+      <div data-v-stage>
+        <div class="cer">
+          <div class="cer__head" data-v-cue="0 1 0 0" data-v-rise="0">
+            <span class="v-label">Церемония</span>
+            <h2 class="v-display v-display--md">Чай не спешит – и вам не придётся</h2>
+          </div>
+
+          <div class="cer__rep">
+            <div data-v-cue="0 0.26 0 0.05">
+              <span class="cer__step"><i aria-hidden="true"></i>1 · Вода</span>
+              <h3>Температуру подбираем под сорт</h3>
+              <p>Зелёному вода тише, пуэру кипяток. <b>Скажем, какая вода идёт в ваш чайник</b> – и почему именно такая.</p>
+            </div>
+            <div data-v-cue="0.27 0.51 0.05 0.05">
+              <span class="cer__step"><i aria-hidden="true"></i>2 · Прогрев</span>
+              <h3>Посуду прогреваем, чай будим</h3>
+              <p>Гайвань и чашки прогреваем горячей водой, чтобы лист не потерял тепло и запах. <b>Первый пролив короткий</b> – он будит чай.</p>
+            </div>
+            <div data-v-cue="0.52 0.76 0.05 0.05">
+              <span class="cer__step"><i aria-hidden="true"></i>3 · Проливы</span>
+              <h3>Один сорт – несколько вкусов</h3>
+              <p>Чай раскрывается пролив за проливом, у каждого свой тон: сначала лёгкий, потом глубокий. <b>Меняем темп, вы пьёте и сравниваете.</b></p>
+            </div>
+            <div data-v-cue="0.77 1 0.05 0">
+              <span class="cer__step"><i aria-hidden="true"></i>4 · Ваш стол</span>
+              <h3>Мастер рядом, пока нужен</h3>
+              <p>Ведёт церемонию и отвечает на вопросы – молчать тоже можно. <b>Стол держим к вашему часу</b>, не сдаём другим гостям.</p>
+            </div>
+          </div>
+
+          <div class="cup" aria-hidden="true">
+            <div class="cup__bowl"></div>
+            <div class="cup__tea"></div>
+            <div class="cup__shine"></div>
+            <div class="cup__steam"><i></i><i></i></div>
+            <p class="cup__legend">Чай настаивается, пока вы листаете</p>
+          </div>
+
+          <div class="cer__after" data-v-cue="0.78 1 0.06 0">
+            <a class="v-btn" href="{{ссылка-записи}}" rel="noopener">Забронировать стол</a>
+            <span class="cer__hint">Не разбираетесь в сортах – мастер подберёт чай под вечер и настроение</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · ВЫБОР: пять дорог чая -->
+    <section class="v-section" data-v-act="flow" data-v-drift="#0e1a12" id="karta" aria-label="Пять дорог чая">
+      <div class="v-wrap karta">
+        <figure class="karta__fig" data-v-reveal="up" data-v-reveal-at="0.12 0.46" data-v-tilt="4">
+          <img src="assets/teas.webp" alt="Пять чаш с настоем от светло-золотого до тёмного и пять лотков с чайным листом на бетонном столе" width="1400" height="931" loading="lazy" decoding="async">
+          <figcaption>Настой слева направо: от светлого зелёного до глубокого тёмного – так выглядит дорога от простого к сложному</figcaption>
+        </figure>
+        <div class="v-stack" data-v-in data-v-stagger="70">
+          <h2 class="v-display v-display--md">Пять дорог чая</h2>
+          <ul class="karta__facts">
+            <li><strong>Зелёный</strong><span>Самый лёгкий старт: травянистый, свежий, короткая заварка. Хорош для первого знакомства.</span></li>
+            <li><strong>Улун</strong><span>Между зелёным и красным: цветочный, многослойный, раскрывается проливами дольше всех.</span></li>
+            <li><strong>Красный</strong><span>Тёплый и мягкий, с нотой сухофруктов. Его выбирают «как обычный чай, только хороший».</span></li>
+            <li><strong>Белый</strong><span>Почти не обработанный лист: тонкий, лёгкий, пахнет полем и медом. Пьётся тихо и долго.</span></li>
+            <li><strong>Пуэр</strong><span>Выдержанный и землистый, самый глубокий вкус. Для тех, кто пришёл за характером, а не за мягкостью.</span></li>
+          </ul>
+          <p class="karta__hint"><b>Не знаете, с чего начать:</b> скажите мастеру, какой чай вы пьёте дома, – подберём ближайшую дорогу и покажем разницу на двух проливах.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · ДОКАЗАТЕЛЬСТВО: исток (фото ученицы: наливание из глиняного чайника; текст ученицы, 13.12) -->
+    <section data-v-act="pin" data-v-span="2" data-v-drift="#0b1610" id="istok" aria-label="Откуда наш чай">
+      <div data-v-stage>
+        <div class="v-layer istok__img" data-v-parallax="-0.4">
+          <img src="assets/istok2.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+        </div>
+        <div class="istok__scrim" aria-hidden="true"></div>
+        <div class="istok">
+          <div class="istok__copy" data-v-cue="0 1 0 0" data-v-rise="0">
+            <span class="v-label">Исток</span>
+            <h2 class="v-display v-display--lg">Настоящий чай начинается с места, где он растёт.</h2>
+            <p class="istok__motto">Отбираем лучшее. Завариваем с душой.</p>
+            <p class="istok__note">Мы лично знакомимся с каждым новым сбором и выбираем только тот чай, которым действительно хочется поделиться.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · ВЫБОР: сколько стоит, три формата -->
+    <section class="v-section" data-v-act="flow" data-v-drift="#122016" id="ceny" aria-label="Сколько стоит">
+      <div class="v-wrap price">
+        <div class="price__head" data-v-in data-v-in-self>
+          <h2 class="v-display v-display--lg">Сколько стоит</h2>
+          <p class="v-body">Три формата вечера, чтобы было от чего оттолкнуться. Точную цену скажем при брони – после подтверждения она не меняется.</p>
+        </div>
+        <div data-v-in data-v-stagger="80">
+          <ul class="price__rows">
+            <li>
+              <h3>Чаепитие</h3>
+              <p>Чайник выбранного сорта на компанию, вода и проливы без спешки. Хороший формат для разговора на двоих–троих.</p>
+              <span class="sum v-nums">от {{цена}} ₽<small>с человека</small></span>
+            </li>
+            <li>
+              <h3>Церемония гунфу ча</h3>
+              <p>Мастер ведёт церемонию за вашим столом: прогрев, проливы, рассказ о сорте и ответы на вопросы.</p>
+              <span class="sum v-nums">от {{цена}} ₽<small>с человека</small></span>
+            </li>
+            <li>
+              <h3>Вечер с дегустацией</h3>
+              <p>Три сорта подряд с рассказом мастера: от лёгкого к глубокому, с подбором сорта под ваш вкус на следующий вечер.</p>
+              <span class="sum v-nums">от {{цена}} ₽<small>с человека</small></span>
+            </li>
+          </ul>
+          <ul class="price__terms">
+            <li><b>Столик к часу</b><span>Назовите час – стол будет ждать вас. Мы не сдаём его другим гостям и не подселяем к вам никого.</span></li>
+            <li><b>Тихий зал</b><span>Музыка тихая или отсутствует вовсе. Разговор слышен за столом, а не через стол.</span></li>
+            <li><b>Бронь без предоплаты</b><span>Стол бронируем по сообщению или звонку, предоплата не нужна. Планы изменились – просто предупредите.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · ДОВЕРИЕ: отзывы с Яндекс.Карт (только настоящие, слоты; нет отзывов – удалить секцию целиком) -->
+    <section class="v-section" data-v-act="flow" data-v-drift="#0e1a12" id="otzyvy" data-slot-optional aria-label="Отзывы с Яндекс.Карт">
+      <div class="v-wrap reviews">
+        <div class="reviews__head" data-v-in data-v-stagger="60">
+          <h2 class="v-display v-display--md">Что пишут на Яндекс.Картах</h2>
+          <div class="reviews__rating">
+            <span class="reviews__num v-nums">{{рейтинг}}</span>
+            <span class="reviews__stars" style="--r: {{рейтинг}}" role="img" aria-label="рейтинг {{рейтинг}} из 5"></span>
+            <span class="v-soft">{{отзывов}} отзывов</span>
+            <a href="{{ссылка-карты}}" target="_blank" rel="noopener">Читать все отзывы</a>
+          </div>
+        </div>
+        <ul class="reviews__list" data-v-in data-v-stagger="90">
+          <li class="reviews__item reviews__item--big">
+            <p class="reviews__text">«{{отзыв 1}}»</p>
+            <p class="reviews__meta"><b>{{имя 1}}</b> · {{дата 1}} · <span class="reviews__stars reviews__stars--sm" style="--r: {{оценка 1}}" role="img" aria-label="оценка {{оценка 1}} из 5"></span></p>
+          </li>
+          <li class="reviews__item">
+            <p class="reviews__text">«{{отзыв 2}}»</p>
+            <p class="reviews__meta"><b>{{имя 2}}</b> · {{дата 2}} · <span class="reviews__stars reviews__stars--sm" style="--r: {{оценка 2}}" role="img" aria-label="оценка {{оценка 2}} из 5"></span></p>
+          </li>
+          <li class="reviews__item">
+            <p class="reviews__text">«{{отзыв 3}}»</p>
+            <p class="reviews__meta"><b>{{имя 3}}</b> · {{дата 3}} · <span class="reviews__stars reviews__stars--sm" style="--r: {{оценка 3}}" role="img" aria-label="оценка {{оценка 3}} из 5"></span></p>
+          </li>
+        </ul>
+        <p class="reviews__fact" data-v-in data-v-in-self>Отзывы скопированы с карточки на Яндекс.Картах без правок.</p>
+      </div>
+    </section>
+
+    <!-- 8 · ДЕЙСТВИЕ: оставьте вечер себе -->
+    <section data-v-act="flow" data-v-drift="#0e1a12" id="zakaz" aria-label="Забронировать стол">
+      <div class="close" data-v-spotlight>
+        <div class="close__inner">
+          <div data-v-in data-v-stagger="80">
+            <h2 class="v-display v-display--lg">Оставьте вечер себе</h2>
+            <p class="v-lede">Назовите час и сколько вас будет – подтвердим стол и предложим два-три сорта под ваш вечер.</p>
+            <div class="close__cta">
+              <a class="v-btn" href="{{ссылка-записи}}" rel="noopener" data-v-magnet="0.22" data-v-rise="0">Забронировать стол</a>
+              <a class="close__tel" href="tel:{{телефон}}">{{телефон}}</a>
+            </div>
+            <p class="close__hint">Не знаете, какой чай – опишите вечер: компанию, настроение и час. Подберём сорт и столик у окна, если он свободен.</p>
+          </div>
+          <div class="close__meta" data-v-in data-v-stagger="60">
+            <span><b>Работаем</b>{{часы}}</span>
+            <span><b>Зал</b>тихий, столики на двоих–шестерых, без музыки и экранов</span>
+            <span data-slot-optional><b>Адрес</b>{{адрес}}, {{город}}</span>
+          </div>
+        </div>
+        <footer class="foot">
+          <span>Чайный дом · {{город}}</span>
+          <span data-slot-optional>{{юрлицо}} · ИНН {{ИНН}}</span>
+          <span class="foot__more">Чайные церемонии, тихий зал, чай с плантаций Китая и Тайваня</span>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="vibe.js"></script>
+<script>
+  // На телефоне пины короче: data-v-span из CSS не поменять, правим атрибут до монтирования.
+  if (window.matchMedia('(max-width: 860px)').matches) {
+    document.getElementById('top').setAttribute('data-v-span', '1.8');
+    document.getElementById('ceremoniya').setAttribute('data-v-span', '2.2');
+    document.getElementById('istok').setAttribute('data-v-span', '1.8');
+  }
+  Vibe.mount(document.querySelector('.v-page'));
+
+  // Шапка: подложка после 40 px прокрутки, чтобы текст секций не просвечивал.
+  (function () {
+    var bar = document.querySelector('.bar'), on = null;
+    function tick() { var s = window.scrollY > 40; if (s !== on) { on = s; bar.classList.toggle('is-scrolled', s); } }
+    window.addEventListener('scroll', tick, { passive: true }); tick();
+  })();
+  // Фирменный ход (чашка в #ceremoniya) ведёт CSS от --v-p акта, скрипта ему не нужно.
+</script>
+</body>
+</html>
